@@ -1,0 +1,245 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+#active{
+    background-color: rgb(19, 156, 92);
+}
+header{
+    position: sticky;
+    top: 0;
+    right: 0;
+    font-size: 200%;
+    text-align:center;
+    height: 10vh;
+    border-radius:0 0 7px 7px ;
+    color: aquamarine;
+    margin-bottom: 10px;
+    background-image: linear-gradient(to top,rgb(93, 10, 87),rgb(123, 16, 64));
+}
+aside{
+    position: fixed;
+    left: 0;
+    top: 10vh;
+    right: 80vw;
+    bottom: 4vh;
+    background-color: #289fd2;
+    margin: 2px;
+    outline: gray;
+   
+}
+#im{
+    width: 100%;
+    cursor:pointer;
+    border-radius: 15px;
+    opacity: 0.5;
+}
+#im:hover{
+    opacity: 0.9;
+}
+nav,ul,li{
+    list-style-type: none;
+    padding: 10px;
+    cursor:pointer;
+    left: 0;
+    margin-left: 0;
+    padding-left: 0;
+    
+}
+li:hover{
+    color: blue;
+    background-color: aquamarine;
+}
+a{
+    text-decoration: none;
+     color: white;
+}
+#profile{
+    border: solid white;
+    border-radius: 50px;
+    height: 30px;
+    width: 30px;
+    padding: 5px;
+    color: beige;
+}
+#icon{
+    height: 30px;
+    width: 30px;
+    padding-right: 4px;
+}
+#tt{
+    font-size: 120%;
+}
+main{
+    position: fixed;
+    right: 0;
+    top: 10vh;
+    bottom: 4vh;
+    left: 20vw;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.head {
+     font-size: 150%;
+     background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),url("file:///C:/Users/USER/Desktop/PROGRAMMING/WEB%20DEVELOPMENT/images/outside%20view.jpg");
+     padding-bottom: 10px;     
+     background-size: cover;
+     background-position: center;
+     background-repeat: no-repeat;
+     
+}
+.head,h1{
+    color:rgba(0, 0, 0, 0.904);
+    font-family: cursive;
+}
+.head,p{
+    color:rgb(35, 7, 99)
+}
+#bttn{
+    font-size: 150%;
+    color: rgb(228, 15, 235);
+    border-radius: 40px;
+    border-color: blueviolet;
+    background-color: transparent;
+    padding: 5px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+#bt{
+    color: rgb(228, 15, 235);
+}
+#bttn:hover{
+    background-color: rgb(112, 208, 10);
+
+}
+.explore{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.items{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 10px;
+    width: 30%;
+    min-width: 150px;
+    border: solid rgb(110, 20, 74);
+    border-radius: 15px;
+}
+.items:hover{
+    size-adjust: 150%;
+    box-shadow: 8px 8px 8px rgba(79, 88, 168, 0.838);
+}
+@media only screen and (max-width: 600px) {
+     a{
+        display:none;
+    } 
+    #icon{
+        max-width:20vw;
+        left: 0;
+    }
+    .explore{
+        flex-direction: column;
+        justify-content: space-between;
+    } 
+    footer{
+        flex-direction: column;
+    }  
+}
+#center{
+    text-align: center;
+    width: 80vw;
+    background-image: linear-gradient(to top,rgb(93, 10, 87),rgb(123, 16, 64));
+}
+.rating{
+    width: 80vw;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 3px;
+}
+progress{
+    height: 25px;
+}
+footer{
+    width: 80vw;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: rgb(24, 24, 24);
+    color: whitesmoke;
+}
+.bottom{
+    position: fixed;
+    bottom: 0;
+    top:96vh;
+    text-align: center;
+    right: 0;
+    left: 0;
+    background-color: black;
+    color: white;
+}
+#accomodatio{
+    display: none;
+}.item{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 10px;
+    width: 20%;
+    min-width: 150px;
+    border: solid rgb(110, 20, 74);
+    border-radius: 15px;
+    align-items: center;
+    text-align: center;
+    background-color: rgb(194, 84, 15);
+    }
+    .item::hover{
+        z-index: 2;
+    }
+    #mim{
+        border-radius: 15px;
+        width: 100%;
+        height: 100px;
+    }
+    .cart{
+        width: 70%;
+        background-color: rgb(75, 119, 212);
+        margin-bottom: 2px;
+        border-radius: 15px;
+    }
+    .cart:hover{
+        color: white;
+        background-color: #6366ff;
+    }
+    input{
+        text-align: center;
+    }
+    .menu{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .price{
+        font-family: Arial, Helvetica, sans-serif;
+        color: rgb(84, 10, 163);
+        display: inline;
+    }
+    #headers{
+        text-align: center;
+        color: rgb(182, 154, 15);
+    }
+    #input{
+        width: auto;
+        background-color: transparent;
+        text-align: center;
+        outline: none;
+    }
+    #input::focus{
+        outline: solid blue;
+    }

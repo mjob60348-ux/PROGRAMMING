@@ -1,0 +1,44 @@
+*{
+    margin: 0;
+    padding: 0;
+    
+}
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 80vh;
+    text-align: center;
+    background-color: aqua;
+}
+aside{
+    position: absolute;
+    left: 0;
+    top: 20vh;
+    right:80vw;
+
+}
+li{
+    list-style-type:none ;
+    font-size: medium;
+
+
+}
+main{
+    position: relative;
+    left: 20vw;
+    right: 0;
+    top: 20vh;
+}
+.stats{
+    display: flex;
+    flex-direction: row;
+    gap: 1vh;
+}
+.itemss{   
+    background-image:conic-gradient(red 45deg, yellow 90deg, green 210deg);
+}
+table,th,td{
+    border:solid black;
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #f4f7fb;
+            --ink-soft: rgba(244, 247, 251, 0.72);
+            --deep: #0b1d2a;
+            --teal: #1fb5a8;
+            --amber: #ffb347;
+            --coral: #ff6b6b;
+            --glass: rgba(255, 255, 255, 0.12);
+            --glass-edge: rgba(255, 255, 255, 0.28);
+            --field: rgba(255, 255, 255, 0.10);
+        }
+
+        * { box-sizing: border-box; margin: 0; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            padding: 40px 20px;
+            font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background: var(--deep);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Colour blobs behind the glass: this is what gets blurred */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+        }
+        body::before {
+            width: 460px; height: 460px;
+            top: -120px; left: -100px;
+            background: radial-gradient(circle at 30% 30%, var(--teal), transparent 70%);
+        }
+        body::after {
+            width: 520px; height: 520px;
+            bottom: -160px; right: -120px;
+            background: radial-gradient(circle at 60% 60%, var(--coral), var(--amber) 45%, transparent 75%);
+        }
+
+        .LForm,
+        .SForm {
+            width: 100%;
+            max-width: 380px;
+            padding: 36px 32px;
+            background: var(--glass);
+            border: 1px solid var(--glass-edge);
+            border-top-color: rgba(255, 255, 255, 0.5);
+            border-left-color: rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            backdrop-filter: blur(18px) saturate(140%);
+        }
+
+        /* Solid fallback where backdrop-filter isn't supported */
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            .LForm, .SForm { background: rgba(20, 40, 56, 0.92); }
+        }
+
+        h1 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            margin-bottom: 6px;
+        }
+
+        h2 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--ink-soft);
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            font: inherit;
+            font-size: 0.95rem;
+            color: var(--ink);
+            background: var(--field);
+            border: 1px solid var(--glass-edge);
+            border-radius: 12px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        input::placeholder { color: rgba(244, 247, 251, 0.5); }
+
+        input[type="text"]:focus-visible,
+        input[type="email"]:focus-visible,
+        input[type="password"]:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 2px;
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        /* Show password row */
+        input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            vertical-align: middle;
+            accent-color: var(--amber);
+            cursor: pointer;
+        }
+        input[type="checkbox"] + label {
+            margin-bottom: 0;
+            font-weight: 500;
+            color: var(--ink-soft);
+            vertical-align: middle;
+            cursor: pointer;
+        }
+        input[type="checkbox"]:focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 3px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            font: inherit;
+            font-weight: 800;
+            color: #1a1206;
+            background: linear-gradient(135deg, var(--amber), #ff8f5a);
+            border: 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(255, 143, 90, 0.4);
+        }
+        button:focus-visible {
+            outline: 2px solid var(--ink);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 480px) {
+            .LForm, .SForm { padding: 28px 22px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="LForm">
+        <h1>QUATERMAIN LOGIN</h1>
+        <h2>Welcome back</h2>
+        <label for="Username">Username</label><br>
+        <input type="text" id="Username" placeholder="Enter your username" required><br>
+        <label for="Password">Password</label><br>
+        <input type="password" id="Password" placeholder="********" required><br>
+        <input type="checkbox" id="showLogin" data-toggles="Password">
+        <label for="showLogin">Show password</label>
+        <button type="submit">Log in</button>
+    </div>
+    <div class="SForm">
+        <h1>QUATERMAIN SIGN UP</h1>
+        <h2>Create account to continue</h2>
+        <label for="Email">Email</label><br>
+        <input type="email" id="Email" placeholder="example@gmail.com"><br>
+        <label for="NewPassword">Create password</label><br>
+        <input type="password" id="NewPassword" required><br>
+        <label for="Cpassword">Confirm password</label><br>
+        <input type="password" id="Cpassword" required><br>
+        <input type="checkbox" id="showSignup" data-toggles="NewPassword Cpassword">
+        <label for="showSignup">Show password</label>
+        <button type="submit">Create account</button>
+    </div>
+
+    <script>
+        document.querySelectorAll('input[data-toggles]').forEach(function (box) {
+            box.addEventListener('change', function () {
+                box.dataset.toggles.split(' ').forEach(function (id) {
+                    document.getElementById(id).type = box.checked ? 'text' : 'password';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
